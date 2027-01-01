@@ -1,3 +1,5 @@
+'use server';
+
 import { agentManager } from '../lib/agent-manager';
 import { GenerateCodeInput } from '../ai/flows/generate-code';
 import { GenerateTestSuiteInput } from '../ai/flows/generate-test-suite';

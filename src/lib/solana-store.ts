@@ -17,7 +17,7 @@ import { createHash } from 'crypto';
 
 // Placeholder IDL until build
 const idl: any = {
-    address: "ArtReg111111111111111111111111111111111111",
+    address: "11111111111111111111111111111111",
     metadata: {
         name: "artifact_registry",
         version: "0.1.0",
@@ -26,7 +26,7 @@ const idl: any = {
     instructions: []
 };
 
-const PROGRAM_ID = new PublicKey('ArtReg111111111111111111111111111111111111');
+const PROGRAM_ID = new PublicKey('11111111111111111111111111111111');
 const SOLANA_RPC = process.env.NEXT_PUBLIC_SOLANA_RPC_URL || 'https://api.devnet.solana.com';
 
 export interface OnChainArtifact {
@@ -93,7 +93,6 @@ export class SolanaStore {
         };
 
         // Submit transaction
-        // @ts-ignore - Methods generated at runtime by Anchor
         const tx = await this.program.methods
             .registerArtifact(
                 artifactId,
@@ -137,7 +136,6 @@ export class SolanaStore {
         );
 
         try {
-            // @ts-ignore
             const result = await this.program.methods
                 .verifyArtifact(Array.from(contentHash))
                 .accounts({
@@ -168,8 +166,7 @@ export class SolanaStore {
         );
 
         try {
-            // @ts-ignore - artifact account not in placeholder IDL
-            const artifact = await this.program.account.artifact.fetch(artifactPda) as any;
+            const artifact = await (this.program.account as any).artifact.fetch(artifactPda);
 
             return {
                 artifactId: artifact.artifactId,
